@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>PatientBox</title></head>
+<body><h1>PatientBox</h1><p>Local demonstration - invented data only</p>
+<a href="/">Home</a>
+{% if session.get('user_id') %}
+<form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Log out</button></form>
+{% endif %}
+<hr>{% block content %}{% endblock %}</body></html>

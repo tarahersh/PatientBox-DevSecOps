@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<h2>{% if doctor %}Doctor dashboard{% else %}My records{% endif %}</h2>
+{% if doctor %}<a href="/add_record">Add record</a>{% endif %}
+<table border="1"><tr><th>Record ID</th><th>Patient ID</th><th>Diagnosis</th></tr>
+{% for record in records %}<tr><td>{{ record.id }}</td><td>{{ record.patient_id }}</td><td>{{ record.diagnosis }}</td></tr>{% endfor %}</table>{% endblock %}

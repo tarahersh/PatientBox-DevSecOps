@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h2>Private medical records</h2><p>Doctors add records. Patients view their own records.</p>
+{% if session.get('role') == 'doctor' %}<a href="/doctor">Doctor dashboard</a>
+{% elif session.get('role') == 'patient' %}<a href="/records">My records</a>
+{% else %}<a href="/login">Log in</a>{% endif %}
+{% endblock %}

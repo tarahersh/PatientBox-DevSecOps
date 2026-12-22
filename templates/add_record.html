@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<h2>Add record</h2>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Patient <select name="patient_id">{% for patient in patients %}<option value="{{ patient.id }}">{{ patient.username }}</option>{% endfor %}</select></label>
+<p><label>Diagnosis <textarea name="diagnosis" maxlength="200" required></textarea></label></p><button>Save</button></form><a href="/doctor">Back</a>{% endblock %}
