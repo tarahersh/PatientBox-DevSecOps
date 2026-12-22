@@ -3,7 +3,7 @@ import re
 import pytest
 from cryptography.fernet import Fernet
 # Test-only keys; no real .env needed.
-os.environ['SECRET_KEY'] = 'temporary-test-only-key'
+os.environ.setdefault('SECRET_KEY', 'temporary-test-only-key')
 os.environ['DATA_KEY'] = Fernet.generate_key().decode()
 from app import app, query, limiter
 from init_db import init_db
