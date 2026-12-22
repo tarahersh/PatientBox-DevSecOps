@@ -7,6 +7,18 @@ os.environ.setdefault('SECRET_KEY', 'temporary-test-only-key')
 os.environ['DATA_KEY'] = Fernet.generate_key().decode()
 from app import app, query, limiter
 from init_db import init_db
+DEFAULT_CONFIG = app.config.copy()
+
+
+def test_secure_defaults():
+    assert DEFAULT_CONFIG['WTF_CSRF_ENABLED'] is True
+    assert DEFAULT_CONFIG['FRAME_PROTECTION'] is True
+    assert DEFAULT_CONFIG['RATELIMIT_ENABLED'] is True
+    assert DEFAULT_CONFIG['SESSION_COOKIE_SECURE'] is True
+    assert DEFAULT_CONFIG['SESSION_COOKIE_HTTPONLY'] is True
+    assert DEFAULT_CONFIG['SESSION_COOKIE_SAMESITE'] == 'Lax'
+    assert DEFAULT_CONFIG['DEBUG'] is False
+
 
 BASE = 'https://localhost'
 @pytest.fixture

@@ -26,7 +26,7 @@ app.config.update(SECRET_KEY=SECRET_KEY, DEBUG=False,
     DATABASE=str(ROOT / 'patientbox.db'), SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE='Lax', SESSION_COOKIE_SECURE=True,
     PERMANENT_SESSION_LIFETIME=timedelta(minutes=15),
-    WTF_CSRF_ENABLED=False, FRAME_PROTECTION=True, RATELIMIT_ENABLED=True)
+    WTF_CSRF_ENABLED=True, FRAME_PROTECTION=True, RATELIMIT_ENABLED=True)
 # NEW 1 and 3: enabled by default. OFF only for localhost demonstrations.
 csrf = CSRFProtect(app)
 limiter = Limiter(get_remote_address, app=app, storage_uri='memory://')
@@ -136,4 +136,4 @@ def unexpected_error(error):
     return render_template('error.html', code=500), 500
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', debug=False, ssl_context='adhoc')
+    app.run(host='0.0.0.0', debug=False, ssl_context='adhoc')
